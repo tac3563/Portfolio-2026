@@ -18,9 +18,11 @@ export function About() {
         {/*
           Mirrors the heading's 12-column grid: copy on the left under the title, photo centred on
           the right under the intro. The photo stays first in the DOM so it sits above the copy on mobile.
+          From lg it scales with the viewport past 1440px, like the fluid type, but is capped by height
+          so the card always fits on screen.
         */}
         <div className="grid gap-12 md:grid-cols-12 md:items-center md:gap-x-8">
-          <div className="mx-auto w-full max-w-60 md:col-span-5 md:col-start-8 md:row-start-1 md:w-[min(16rem,32svh)] md:max-w-none lg:col-span-6 lg:col-start-7 lg:w-[min(22rem,38svh)]">
+          <div className="mx-auto w-full max-w-60 md:col-span-5 md:col-start-8 md:row-start-1 md:w-[min(16rem,32svh)] md:max-w-none lg:col-span-6 lg:col-start-7 lg:w-[min(max(22rem,calc(352*100vw/1440)),48svh)]">
             <AboutPhoto />
           </div>
           <div className="flex flex-col gap-5 md:col-span-7 md:col-start-1 md:row-start-1 lg:col-span-6">
