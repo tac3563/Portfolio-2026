@@ -84,33 +84,79 @@ export const projects: ProjectsContent = {
       },
     },
     {
-      slug: "project-two",
+      slug: "cue",
       status: "published",
-      title: "Project two",
-      summary: "Placeholder: a one-line pitch for what this project is and who it's for.",
+      title: "Cue",
+      summary:
+        "A web app that helps friends, family, partners and housemates decide what to watch together on the streaming services they already pay for.",
       client: "Personal project",
       role: "Design & development",
       year: "2026",
-      tags: ["Next.js", "TypeScript", "GSAP"],
+      tags: ["NextJS", "TypeScript", "TMDb API"],
       video: {
-        mp4: "/projects/project-two/scroll.mp4",
-        poster: "/projects/project-two/poster.webp",
+        mp4: "/projects/cue/scroll.mp4",
+        poster: "/projects/cue/poster.webp",
       },
-      links: [{ label: "Visit site", href: "https://example.com" }],
+      links: [
+        {
+          label: "Visit site",
+          href: "https://entertainment-web-kokamqvg3-toms-projects-5141989b.vercel.app/",
+        },
+        { label: "View code", href: "https://github.com/tac3563/entertainment-web-app" },
+      ],
       caseStudy: {
-        brief: ["Placeholder: why you built this."],
-        approach: ["Placeholder: how you approached it."],
+        brief: [
+          "Cue started a year ago as a Frontend Mentor project, built to learn how to manage complex state from an API on the front end with Zustand and React Query.",
+          "I wanted to turn it into something people would actually use, so I redesigned and re-architected it around one job: helping friends, family, partners and housemates decide what to watch together on the streaming services they already have.",
+        ],
+        approach: [
+          "I rebuilt it in Next.js 16 with a new brand and a dark Midnight theme, built on Tailwind theme tokens. Pages are server-rendered from TMDb data and cached for as long as each kind of data stays true: trending and search hourly, title details daily. Each section streams in behind its own skeleton.",
+          "I deliberately kept it lightweight, with no database and no sign-in, so it stays fast and easy to share: send someone a link and they can start choosing straight away. Title pages show ratings, runtime and where to watch in your country, search lives in the URL, and the watchlist is saved in the browser.",
+        ],
         stack: [
-          { name: "Next.js", reason: "Placeholder: why this tool was the right choice." },
-          { name: "GSAP", reason: "Placeholder: why this tool was the right choice." },
+          {
+            name: "Next.js",
+            reason:
+              "Server Components call TMDb on the server, and Cache Components keep each kind of data for as long as it stays true, so pages are fast without a back end of my own.",
+          },
+          {
+            name: "TypeScript & Zod",
+            reason:
+              "Zod validates every TMDb response into my own types, so the app treats an external API as untrusted input instead of trusting its shape.",
+          },
+          {
+            name: "TMDb & JustWatch",
+            reason:
+              "Ratings, genres, trending titles and trailers, plus which services carry each title in each country.",
+          },
+          {
+            name: "Upstash Redis",
+            reason:
+              "Watch together keeps each room's votes in a short-lived key, so friends can pick a title together from a shared link with no database or accounts.",
+          },
+          {
+            name: "Vitest & Playwright",
+            reason:
+              "Unit tests cover the data mappers and watchlist logic, and end-to-end tests cover browsing, title pages, the watchlist and sharing.",
+          },
+          {
+            name: "Vercel",
+            reason:
+              "Hosts the app, supplies the visitor's country for where to watch, and tracks Core Web Vitals with Speed Insights. GitHub Actions runs the checks on every pull request.",
+          },
         ],
         challenges: [
           {
-            title: "Placeholder challenge",
-            body: "Placeholder: a technical problem you hit and how you solved it.",
+            title: "Where to watch, for the right country",
+            body: "Streaming catalogues differ by country, so Cue uses the visitor's location on Vercel, falls back to the UK, and lets people change it. Services are grouped into stream, rent and buy.",
+          },
+          {
+            title: "A watchlist without accounts",
+            body: "The watchlist is saved in the browser and synced across tabs, so it's useful from the first visit, and can move to an account later.",
           },
         ],
-        outcome: "Placeholder: what you learned or what it achieved.",
+        outcome:
+          "Cue is a fast, public app you can open from a link and use straight away. Moving data, caching and secrets to the server removed most of the client code, and deciding the app's purpose first made it easy to say no to features. In future I want to add more persistence, like saved lists, without adding friction: nobody should have to sign up before they can use it.",
         metrics: [],
       },
     },
