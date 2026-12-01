@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { useInViewPlayback } from "@/hooks/use-in-view-playback";
+import { desktopUpQuery } from "@/lib/media";
 import type { ProjectVideo } from "@/types/content";
 
 type ProjectsVideoProps = {
@@ -35,6 +36,21 @@ export function ProjectsVideo({ video, title, label, award }: ProjectsVideoProps
               preload="none"
               className="absolute inset-0 size-full object-cover object-top"
             >
+              {/* Large screens get 1440p; HEVC covers Safari on Macs without AV1 decoding. */}
+              {video.large && (
+                <>
+                  <source
+                    src={video.large.webm}
+                    type='video/webm; codecs="av01.0.12M.08"'
+                    media={desktopUpQuery}
+                  />
+                  <source
+                    src={video.large.mp4}
+                    type='video/mp4; codecs="hvc1.1.6.L150.90"'
+                    media={desktopUpQuery}
+                  />
+                </>
+              )}
               {video.webm && <source src={video.webm} type="video/webm" />}
               <source src={video.mp4} type="video/mp4" />
             </video>

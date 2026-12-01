@@ -5,6 +5,12 @@ import { z } from "zod";
 export const projectVideoSchema = z.object({
   mp4: z.string(),
   webm: z.string().optional(),
+  large: z
+    .object({
+      webm: z.string(),
+      mp4: z.string(),
+    })
+    .optional(),
   poster: z.string(),
 });
 
