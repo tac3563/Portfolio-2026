@@ -13,6 +13,9 @@ tags:
 award: CSSDA Special Kudos
 video:
   mp4: /projects/unanima/scroll.mp4
+  large:
+    webm: /projects/unanima/scroll-1440.webm
+    mp4: /projects/unanima/scroll-1440.mp4
   poster: /projects/unanima/poster.webp
 links:
   - label: Visit site

@@ -13,6 +13,9 @@ tags:
   - Playwright
 video:
   mp4: /projects/cue/scroll.mp4
+  large:
+    webm: /projects/cue/scroll-1440.webm
+    mp4: /projects/cue/scroll-1440.mp4
   poster: /projects/cue/poster.webp
 links:
   - label: Visit site
