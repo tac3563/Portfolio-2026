@@ -1,3 +1,12 @@
+import type { z } from "zod";
+import type {
+  caseStudySectionsSchema,
+  projectChallengeSchema,
+  projectFrontmatterSchema,
+  projectMetricSchema,
+  projectStackItemSchema,
+  projectVideoSchema,
+} from "@/lib/project-schema";
 import type { Link } from "@/types/site";
 
 export type HeroContent = {
@@ -39,59 +48,36 @@ export type ServicesContent = {
   services: Service[];
 };
 
-export type ProjectVideo = {
-  mp4: string;
-  webm?: string;
-  poster: string;
+export type ProjectVideo = z.infer<typeof projectVideoSchema>;
+
+export type ProjectStackItem = z.infer<typeof projectStackItemSchema>;
+
+export type ProjectChallenge = z.infer<typeof projectChallengeSchema>;
+
+export type ProjectMetric = z.infer<typeof projectMetricSchema>;
+
+type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
+
+/** A project as cards and links show it, without its case study. */
+export type ProjectSummary = Pick<
+  ProjectFrontmatter,
+  "status" | "title" | "summary" | "client" | "role" | "year" | "tags" | "award" | "video"
+> & {
+  slug: string;
 };
 
-export type ProjectStackItem = {
-  name: string;
-  reason: string;
-};
-
-export type ProjectChallenge = {
-  title: string;
-  body: string;
-};
-
-export type ProjectMetric = {
-  value: string;
-  label: string;
-};
-
-export type CaseStudy = {
-  brief: string[];
-  approach: string[];
+/** Brief, approach and outcome are HTML rendered from the project's Markdown. */
+export type CaseStudy = z.infer<typeof caseStudySectionsSchema> & {
   stack: ProjectStackItem[];
   challenges: ProjectChallenge[];
-  outcome: string;
   metrics: ProjectMetric[];
 };
 
-type ProjectBase = {
-  slug: string;
-  title: string;
-  summary: string;
-  client: string;
-  role: string;
-  year: string;
-  tags: string[];
-  video?: ProjectVideo;
-  award?: string;
-};
-
-export type PublishedProject = ProjectBase & {
+export type PublishedProject = ProjectSummary & {
   status: "published";
   links: Link[];
   caseStudy: CaseStudy;
 };
-
-export type UpcomingProject = ProjectBase & {
-  status: "upcoming";
-};
-
-export type Project = PublishedProject | UpcomingProject;
 
 export type ProjectsContent = {
   label: string;
@@ -100,7 +86,6 @@ export type ProjectsContent = {
   viewCaseStudy: string;
   comingSoon: string;
   videoLabel: string;
-  projects: Project[];
 };
 
 export type CaseStudyContent = {
@@ -130,7 +115,6 @@ export type AboutContent = {
   intro: string;
   photoAlt: string;
   photoCaption: string;
-  bio: string[];
   stats: AboutStat[];
 };
 

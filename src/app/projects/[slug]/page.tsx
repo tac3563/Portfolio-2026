@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { site } from "@/config/site";
-import { findPublishedProject, publishedProjects } from "@/content/projects";
 import { CaseStudyHeader } from "@/components/case-study/header";
 import { CaseStudyArticle } from "@/components/case-study/article";
 import { Footer } from "@/components/layout/footer";
+import { getPublishedProject, getPublishedProjectSummaries } from "@/lib/load-projects";
 
-export function generateStaticParams() {
-  return publishedProjects.map((project) => ({ slug: project.slug }));
+export async function generateStaticParams() {
+  return (await getPublishedProjectSummaries()).map((project) => ({ slug: project.slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const project = findPublishedProject(slug);
+  const project = await getPublishedProject(slug);
   if (!project) return {};
 
   const title = `${project.title} | ${site.name}`;

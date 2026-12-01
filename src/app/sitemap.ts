@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
-import { publishedProjects } from "@/content/projects";
+import { getPublishedProjectSummaries } from "@/lib/load-projects";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const publishedProjects = await getPublishedProjectSummaries();
+
   return [
     { url: site.url, changeFrequency: "monthly", priority: 1 },
     ...publishedProjects.map((project) => ({

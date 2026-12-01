@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { findNextProject, findPublishedProject } from "@/content/projects";
 import { CaseStudyHero } from "@/components/case-study/hero";
 import { CaseStudyStory } from "@/components/case-study/story";
 import { CaseStudyNextProject } from "@/components/case-study/next-project";
+import { getNextProject, getPublishedProject } from "@/lib/load-projects";
 
 type CaseStudyArticleProps = {
   params: Promise<{ slug: string }>;
@@ -10,10 +10,10 @@ type CaseStudyArticleProps = {
 
 export async function CaseStudyArticle({ params }: CaseStudyArticleProps) {
   const { slug } = await params;
-  const project = findPublishedProject(slug);
+  const project = await getPublishedProject(slug);
   if (!project) notFound();
 
-  const nextProject = findNextProject(project.slug);
+  const nextProject = await getNextProject(project.slug);
 
   return (
     <>
