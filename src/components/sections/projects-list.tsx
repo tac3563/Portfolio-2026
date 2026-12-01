@@ -4,10 +4,10 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { projects } from "@/content/projects";
 import { ProjectsCard } from "@/components/sections/projects-card";
 import { useActiveItem } from "@/hooks/use-active-item";
 import { fullMotionQuery, tabletUpQuery } from "@/lib/media";
+import type { ProjectSummary } from "@/types/content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -23,7 +23,11 @@ function stickyEnd(item: HTMLElement): string {
   return `top top+=${parseFloat(getComputedStyle(item).top) || 0}`;
 }
 
-export function ProjectsList() {
+type ProjectsListProps = {
+  projects: ProjectSummary[];
+};
+
+export function ProjectsList({ projects }: ProjectsListProps) {
   const root = useRef<HTMLOListElement>(null);
   const activeIndex = useActiveItem(root, ".sections-projects-list__item");
 
@@ -82,7 +86,7 @@ export function ProjectsList() {
 
   return (
     <ol ref={root} className="sections-projects-list flex flex-col gap-6 md:gap-0">
-      {projects.projects.map((project, index) => (
+      {projects.map((project, index) => (
         <li
           key={project.slug}
           data-active={index === activeIndex || undefined}

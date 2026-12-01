@@ -9,12 +9,12 @@ import { TransitionLink } from "@/components/layout/transition-link";
 import { useProjectCardReveal } from "@/hooks/use-project-card-reveal";
 import { useTextRoll } from "@/hooks/use-text-roll";
 import { finePointerQuery, fullMotionQuery } from "@/lib/media";
-import type { Project } from "@/types/content";
+import type { ProjectSummary } from "@/types/content";
 
 gsap.registerPlugin(useGSAP);
 
 type ProjectsCardProps = {
-  project: Project;
+  project: ProjectSummary;
   number: string;
 };
 

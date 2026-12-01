@@ -1,7 +1,10 @@
 import { ProjectsHeading } from "@/components/sections/projects-heading";
 import { ProjectsList } from "@/components/sections/projects-list";
+import { getProjectSummaries } from "@/lib/load-projects";
 
-export function Projects() {
+export async function Projects() {
+  const projects = await getProjectSummaries();
+
   return (
     <section
       id="work"
@@ -10,7 +13,7 @@ export function Projects() {
     >
       <div className="flex container-page flex-col gap-16 pt-24 pb-24 md:gap-24 md:pt-32 md:pb-40">
         <ProjectsHeading />
-        <ProjectsList />
+        <ProjectsList projects={projects} />
       </div>
     </section>
   );

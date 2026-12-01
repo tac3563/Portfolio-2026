@@ -115,4 +115,13 @@
   * + hr {
     @apply mt-2.5;
   }
+
+  &:where(.wysiwyg--lg) p,
+  &:where(.wysiwyg--lg) li {
+    @apply copy-lg text-pretty;
+  }
+
+  &:where(.wysiwyg--lg) p + p {
+    @apply mt-6;
+  }
 }

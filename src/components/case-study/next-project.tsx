@@ -6,12 +6,12 @@ import { useGSAP } from "@gsap/react";
 import { TransitionLink } from "@/components/layout/transition-link";
 import { caseStudy } from "@/content/projects";
 import { matchesMedia, reducedMotionQuery } from "@/lib/media";
-import type { PublishedProject } from "@/types/content";
+import type { ProjectSummary } from "@/types/content";
 
 gsap.registerPlugin(useGSAP);
 
 type CaseStudyNextProjectProps = {
-  project: PublishedProject;
+  project: ProjectSummary;
 };
 
 export function CaseStudyNextProject({ project }: CaseStudyNextProjectProps) {

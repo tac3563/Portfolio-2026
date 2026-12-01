@@ -12,14 +12,16 @@ Next.js 16 (App Router, Cache Components), React 19, Tailwind v4, GSAP + ScrollT
 | `src/actions/`             | Server Functions (`'use server'`), e.g. the contact form        |
 | `src/hooks/`               | Custom hooks, one per file, named after what they achieve       |
 | `src/lib/`                 | Framework-agnostic helpers, e.g. media queries, fonts           |
-| `src/content/`             | User-facing copy, typed by `src/types/content.ts`               |
+| `src/content/`             | User-facing copy: interface text in `*.ts`, writing in `*.md`   |
 | `src/config/`              | Site config (name, nav, socials), typed by `src/types/site.ts`  |
 | `src/types/`               | Shared types                                                    |
 | `src/styles/`              | Typography utilities imported by `globals.css`                  |
 
 ## Conventions
 
-- There's no i18n setup yet. Put user-facing strings in `src/content/*.ts`, not hardcoded in components, so they can be translated later.
+- There's no i18n setup yet. Keep user-facing text in `src/content/`, not hardcoded in components, so it can be translated later. Which file it goes in depends on what it is:
+  - **Interface text** (labels, buttons, section headings, form errors) goes in `src/content/*.ts`, typed by `src/types/content.ts`.
+  - **Long-form writing** goes in Markdown: one `src/content/projects/<slug>.md` per project (frontmatter validated by `src/lib/project-schema.ts`, with `## Brief`, `## Approach` and `## Outcome` sections for published ones) and the about bio in `src/content/about.md`. Server Components load it through `src/lib/load-*.ts` and render it in a `wysiwyg` block.
 - The root CSS class follows the folder path, e.g. `components/layout/header.tsx` → `layout-header`, `components/sections/hero.tsx` → `sections-hero`. This replaces the global `site-` / `shared-` prefixes.
 - Use the `container-page` utility for page width.
 - Breakpoint queries used in JS live in `src/lib/media.ts` and must match Tailwind's breakpoints.

@@ -11,19 +11,14 @@ export function CaseStudyStory({ story }: CaseStudyStoryProps) {
     <div className="case-study-story bg-ink-900 text-paper-100">
       <div className="flex container-page flex-col gap-20 pt-24 pb-24 md:gap-28 md:pt-32 md:pb-40">
         <CaseStudyChapter id="case-study-brief" heading={caseStudy.brief}>
-          {story.brief.map((paragraph) => (
-            <p key={paragraph} className="copy-lg text-pretty">
-              {paragraph}
-            </p>
-          ))}
+          <div className="wysiwyg--lg wysiwyg" dangerouslySetInnerHTML={{ __html: story.brief }} />
         </CaseStudyChapter>
 
         <CaseStudyChapter id="case-study-approach" heading={caseStudy.approach}>
-          {story.approach.map((paragraph) => (
-            <p key={paragraph} className="copy-lg text-pretty">
-              {paragraph}
-            </p>
-          ))}
+          <div
+            className="wysiwyg--lg wysiwyg"
+            dangerouslySetInnerHTML={{ __html: story.approach }}
+          />
         </CaseStudyChapter>
 
         <CaseStudyChapter id="case-study-stack" heading={caseStudy.stack}>
@@ -52,7 +47,10 @@ export function CaseStudyStory({ story }: CaseStudyStoryProps) {
         )}
 
         <CaseStudyChapter id="case-study-outcome" heading={caseStudy.outcome}>
-          <p className="copy-lg text-pretty">{story.outcome}</p>
+          <div
+            className="wysiwyg--lg wysiwyg"
+            dangerouslySetInnerHTML={{ __html: story.outcome }}
+          />
           {story.metrics.length > 0 && (
             <dl className="grid grid-cols-2 gap-6 md:grid-cols-3">
               {story.metrics.map((metric) => (

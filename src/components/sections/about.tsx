@@ -1,9 +1,11 @@
-import { about } from "@/content/about";
+import { loadAboutBio } from "@/lib/load-about-bio";
 import { AboutHeading } from "@/components/sections/about-heading";
 import { AboutPhoto } from "@/components/sections/about-photo";
 import { AboutStats } from "@/components/sections/about-stats";
 
-export function About() {
+export async function About() {
+  const bio = await loadAboutBio();
+
   return (
     <section
       id="about"
@@ -25,13 +27,10 @@ export function About() {
           <div className="mx-auto w-full max-w-60 md:col-span-5 md:col-start-8 md:row-start-1 md:w-[min(16rem,32svh)] md:max-w-none lg:col-span-6 lg:col-start-7 lg:w-[min(max(22rem,calc(352*100vw/1440)),48svh)]">
             <AboutPhoto />
           </div>
-          <div className="flex flex-col gap-5 md:col-span-7 md:col-start-1 md:row-start-1 lg:col-span-6">
-            {about.bio.map((paragraph) => (
-              <p key={paragraph} className="max-w-[28em] copy-lg text-pretty">
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <div
+            className="wysiwyg--lg wysiwyg max-w-[28em] copy-lg md:col-span-7 md:col-start-1 md:row-start-1 lg:col-span-6"
+            dangerouslySetInnerHTML={{ __html: bio }}
+          />
         </div>
       </div>
     </section>
