@@ -1,6 +1,7 @@
 import { caseStudy } from "@/content/projects";
 import { ProjectsVideo } from "@/components/sections/projects-video";
 import { CaseStudyVisitLink } from "@/components/case-study/visit-link";
+import { caseStudyPosterSizes } from "@/lib/preload-case-study-poster";
 import type { PublishedProject } from "@/types/content";
 
 type CaseStudyHeroProps = {
@@ -66,7 +67,7 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
           video={project.video}
           title={project.title}
           award={project.award}
-          posterSizes="100vw"
+          posterSizes={caseStudyPosterSizes}
           isPosterPriority
         />
       </div>

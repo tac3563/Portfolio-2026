@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { inter, jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { site } from "@/config/site";
@@ -45,9 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <AnchorScroll />
         <SmoothScroll />
-        <Suspense>
-          <PageTransition />
-        </Suspense>
+        <PageTransition />
         <SpeedInsights />
       </body>
     </html>

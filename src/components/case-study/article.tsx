@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { CaseStudyHero } from "@/components/case-study/hero";
 import { CaseStudyStory } from "@/components/case-study/story";
 import { CaseStudyNextProject } from "@/components/case-study/next-project";
+import { PageReveal } from "@/components/layout/page-reveal";
 import { getNextProject, getPublishedProject } from "@/lib/load-projects";
 
 type CaseStudyArticleProps = {
@@ -21,6 +22,7 @@ export async function CaseStudyArticle({ params }: CaseStudyArticleProps) {
         <CaseStudyHero project={project} />
         <CaseStudyStory story={project.caseStudy} />
       </article>
+      <PageReveal />
       {nextProject.slug !== project.slug && <CaseStudyNextProject project={nextProject} />}
     </>
   );
