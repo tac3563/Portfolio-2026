@@ -1,20 +1,30 @@
 "use client";
 
 import { useRef } from "react";
-import { useInViewPlayback } from "@/hooks/use-in-view-playback";
+import Image from "next/image";
+import { projects } from "@/content/projects";
+import { useVideoPlayback } from "@/hooks/use-video-playback";
+import { fillTemplate } from "@/lib/fill-template";
 import { desktopUpQuery } from "@/lib/media";
 import type { ProjectVideo } from "@/types/content";
 
 type ProjectsVideoProps = {
   video?: ProjectVideo;
   title: string;
-  label: string;
   award?: string;
+  posterSizes: string;
+  isPosterPriority?: boolean;
 };
 
-export function ProjectsVideo({ video, title, label, award }: ProjectsVideoProps) {
+export function ProjectsVideo({
+  video,
+  title,
+  award,
+  posterSizes,
+  isPosterPriority = false,
+}: ProjectsVideoProps) {
   const element = useRef<HTMLVideoElement>(null);
-  useInViewPlayback(element);
+  const { isPlaying, togglePlayback } = useVideoPlayback(element);
 
   return (
     <div className="sections-projects-video overflow-hidden rounded-2xl border border-ink-800 bg-ink-950">
@@ -26,34 +36,45 @@ export function ProjectsVideo({ video, title, label, award }: ProjectsVideoProps
       <div className="relative aspect-video overflow-hidden">
         <div className="sections-projects-video__media absolute inset-0">
           {video ? (
-            <video
-              ref={element}
-              aria-label={label}
-              poster={video.poster}
-              muted
-              loop
-              playsInline
-              preload="none"
-              className="absolute inset-0 size-full object-cover object-top"
-            >
-              {/* Large screens get 1440p; HEVC covers Safari on Macs without AV1 decoding. */}
-              {video.large && (
-                <>
-                  <source
-                    src={video.large.webm}
-                    type='video/webm; codecs="av01.0.12M.08"'
-                    media={desktopUpQuery}
-                  />
-                  <source
-                    src={video.large.mp4}
-                    type='video/mp4; codecs="hvc1.1.6.L150.90"'
-                    media={desktopUpQuery}
-                  />
-                </>
-              )}
-              {video.webm && <source src={video.webm} type="video/webm" />}
-              <source src={video.mp4} type="video/mp4" />
-            </video>
+            <>
+              {/* A responsive image in place of the poster attribute, so phones download a smaller poster */}
+              <Image
+                src={video.poster}
+                alt=""
+                fill
+                sizes={posterSizes}
+                loading={isPosterPriority ? "eager" : "lazy"}
+                fetchPriority={isPosterPriority ? "high" : "auto"}
+                className="object-cover object-top"
+              />
+              <video
+                ref={element}
+                aria-label={fillTemplate(projects.videoLabel, { title })}
+                muted
+                loop
+                playsInline
+                preload="none"
+                className="absolute inset-0 size-full object-cover object-top"
+              >
+                {/* Large screens get 1440p; HEVC covers Safari on Macs without AV1 decoding. */}
+                {video.large && (
+                  <>
+                    <source
+                      src={video.large.webm}
+                      type='video/webm; codecs="av01.0.12M.08"'
+                      media={desktopUpQuery}
+                    />
+                    <source
+                      src={video.large.mp4}
+                      type='video/mp4; codecs="hvc1.1.6.L150.90"'
+                      media={desktopUpQuery}
+                    />
+                  </>
+                )}
+                {video.webm && <source src={video.webm} type="video/webm" />}
+                <source src={video.mp4} type="video/mp4" />
+              </video>
+            </>
           ) : (
             <p
               aria-hidden="true"
@@ -70,6 +91,24 @@ export function ProjectsVideo({ video, title, label, award }: ProjectsVideoProps
             </svg>
             {award}
           </p>
+        )}
+        {video && (
+          <button
+            type="button"
+            aria-label={fillTemplate(isPlaying ? projects.pauseVideo : projects.playVideo, {
+              title,
+            })}
+            onClick={togglePlayback}
+            className="sections-projects-video__toggle pointer-events-auto absolute right-3 bottom-3 z-20 flex size-10 items-center justify-center rounded-full bg-ink-900/80 text-paper-100 ring-1 ring-paper-50/25 hover:bg-ember-600 focus-visible:bg-ember-600 focus-visible:outline-accent md:right-5 md:bottom-5 md:size-11"
+          >
+            <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 fill-current">
+              {isPlaying ? (
+                <path d="M4 3h3v10H4zM9 3h3v10H9z" />
+              ) : (
+                <path d="M5 2.5l8.5 5.5L5 13.5z" />
+              )}
+            </svg>
+          </button>
         )}
       </div>
     </div>

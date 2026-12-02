@@ -86,6 +86,8 @@ export type ProjectsContent = {
   viewCaseStudy: string;
   comingSoon: string;
   videoLabel: string;
+  playVideo: string;
+  pauseVideo: string;
 };
 
 export type CaseStudyContent = {

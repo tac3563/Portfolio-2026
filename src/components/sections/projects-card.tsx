@@ -133,8 +133,8 @@ export function ProjectsCard({ project, number }: ProjectsCardProps) {
         <ProjectsVideo
           video={project.video}
           title={project.title}
-          label={projects.videoLabel}
           award={project.award}
+          posterSizes="(min-width: 48rem) 58vw, 100vw"
         />
       </div>
     </article>
