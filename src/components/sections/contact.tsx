@@ -1,23 +1,25 @@
-import { Reveal } from "@/components/motion/reveal";
-import { SplitHeading } from "@/components/motion/split-heading";
+import { ContactDetails } from "@/components/sections/contact-details";
+import { ContactHeading } from "@/components/sections/contact-heading";
+import { ContactLetter } from "@/components/sections/contact-letter";
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-heading" className="container-page py-32">
-      <SplitHeading
-        id="contact-heading"
-        className="text-4xl font-semibold tracking-tight sm:text-5xl"
-      >
-        Let&apos;s work together
-      </SplitHeading>
-      <Reveal className="mt-8">
-        <a
-          href="mailto:hello@example.com"
-          className="inline-flex h-12 items-center rounded-full bg-foreground px-6 font-medium text-background transition-opacity hover:opacity-85"
-        >
-          hello@example.com
-        </a>
-      </Reveal>
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="sections-contact relative z-10 overflow-x-clip bg-paper-100 text-ink-900"
+    >
+      <div className="flex container-page flex-col gap-16 pt-24 pb-24 md:gap-24 md:pt-32 md:pb-40">
+        <ContactHeading />
+        <div className="grid gap-16 md:grid-cols-12 md:gap-x-8 lg:gap-x-12">
+          <div className="md:col-span-4 lg:col-span-3">
+            <ContactDetails />
+          </div>
+          <div className="md:col-span-8 lg:col-span-8 lg:col-start-5">
+            <ContactLetter />
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

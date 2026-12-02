@@ -1,0 +1,191 @@
+import type { z } from "zod";
+import type {
+  caseStudySectionsSchema,
+  projectChallengeSchema,
+  projectFrontmatterSchema,
+  projectMetricSchema,
+  projectStackItemSchema,
+  projectVideoSchema,
+} from "@/lib/project-schema";
+import type { Link } from "@/types/site";
+
+export type CommonContent = {
+  skipToContent: string;
+  opensInNewTab: string;
+};
+
+export type HeroContent = {
+  name: string;
+  introLead: string;
+  intro: string;
+  availability: string;
+  localTime: string;
+  timeZone: string;
+  timeZoneLabel: string;
+  contact: Link;
+};
+
+export type HeaderContent = {
+  navLabel: string;
+  menu: string;
+  openMenu: string;
+  closeMenu: string;
+};
+
+export type FooterContent = {
+  backToTop: string;
+};
+
+export type Service = {
+  id: string;
+  title: string;
+  summary: string;
+  stack: string[];
+  file: string;
+  language: string;
+  code: string[];
+};
+
+export type ServicesContent = {
+  label: string;
+  heading: string;
+  intro: string;
+  services: Service[];
+};
+
+export type ProjectVideo = z.infer<typeof projectVideoSchema>;
+
+export type ProjectStackItem = z.infer<typeof projectStackItemSchema>;
+
+export type ProjectChallenge = z.infer<typeof projectChallengeSchema>;
+
+export type ProjectMetric = z.infer<typeof projectMetricSchema>;
+
+type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
+
+/** A project as cards and links show it, without its case study. */
+export type ProjectSummary = Pick<
+  ProjectFrontmatter,
+  "status" | "title" | "summary" | "client" | "role" | "year" | "tags" | "award" | "video"
+> & {
+  slug: string;
+};
+
+/** Brief, approach and outcome are HTML rendered from the project's Markdown. */
+export type CaseStudy = z.infer<typeof caseStudySectionsSchema> & {
+  stack: ProjectStackItem[];
+  challenges: ProjectChallenge[];
+  metrics: ProjectMetric[];
+};
+
+export type PublishedProject = ProjectSummary & {
+  status: "published";
+  links: Link[];
+  shareImage?: string;
+  caseStudy: CaseStudy;
+};
+
+export type ProjectsContent = {
+  label: string;
+  heading: string;
+  intro: string;
+  viewCaseStudy: string;
+  comingSoon: string;
+  videoLabel: string;
+  playVideo: string;
+  pauseVideo: string;
+};
+
+export type CaseStudyContent = {
+  backToWork: string;
+  work: string;
+  client: string;
+  role: string;
+  year: string;
+  brief: string;
+  approach: string;
+  stack: string;
+  challenges: string;
+  outcome: string;
+  nextProject: string;
+  shareImageAlt: string;
+};
+
+export type AboutStat = {
+  value: number;
+  suffix?: string;
+  label: string;
+};
+
+export type AboutContent = {
+  label: string;
+  heading: string;
+  intro: string;
+  photoAlt: string;
+  photoCaption: string;
+  stats: AboutStat[];
+};
+
+export type ContactTopic = {
+  id: string;
+  label: string;
+};
+
+export type ContactErrorMessages = {
+  nameRequired: string;
+  nameTooLong: string;
+  emailRequired: string;
+  emailInvalid: string;
+  topicRequired: string;
+  messageTooShort: string;
+  messageTooLong: string;
+};
+
+export type ContactContent = {
+  label: string;
+  heading: string;
+  intro: string;
+  detailsLabel: string;
+  statusLabel: string;
+  status: string;
+  basedLabel: string;
+  based: string;
+  elsewhereLabel: string;
+  cvLabel: string;
+  cvLink: string;
+  cvFileType: string;
+  formLabel: string;
+  greeting: string;
+  namePrompt: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  topicPrompt: string;
+  topicLegend: string;
+  topics: ContactTopic[];
+  emailPrompt: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  messagePrompt: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  signOff: string;
+  honeypotLabel: string;
+  submit: string;
+  sending: string;
+  errorSummaryHeading: string;
+  sendFailed: string;
+  errors: ContactErrorMessages;
+  sentStamp: string;
+  sentHeading: string;
+  sentBody: string;
+  sendAnother: string;
+  emailSubject: string;
+};
+
+export type NotFoundContent = {
+  title: string;
+  label: string;
+  heading: string;
+  body: string;
+  homeLink: string;
+};

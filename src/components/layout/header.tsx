@@ -1,21 +1,54 @@
-import { site } from "@/lib/site";
+"use client";
 
-export function Header() {
+import { useRef } from "react";
+import { header } from "@/content/header";
+import { RollLink } from "@/components/layout/roll-link";
+import { HeaderToggle } from "@/components/layout/header-toggle";
+import { useHeaderFold } from "@/hooks/use-header-fold";
+import { useHeaderMenu } from "@/hooks/use-header-menu";
+import type { Link } from "@/types/site";
+
+type HeaderProps = {
+  nav: Link[];
+};
+
+export function Header({ nav }: HeaderProps) {
+  const root = useRef<HTMLElement>(null);
+  const fold = useHeaderFold(root);
+  const menu = useHeaderMenu(root, fold);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between">
-        <a href="#top" className="font-medium tracking-tight">
-          {site.name}
-        </a>
-        <ul className="flex gap-6 text-sm text-muted">
-          {site.nav.map((item) => (
-            <li key={item.href}>
-              <a href={item.href} className="transition-colors hover:text-foreground">
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+    <header
+      ref={root}
+      data-expanded={menu.isExpanded || undefined}
+      onKeyDown={menu.handleKeyDown}
+      onBlur={menu.handleBlur}
+      className="layout-header group/header"
+    >
+      <nav aria-label={header.navLabel}>
+        <div className="layout-header__bar fixed inset-x-0 top-0 z-40 flex container-page items-start justify-end gap-4 pt-3.75 text-paper-100 mix-blend-difference focus-ring-inverse group-data-expanded/header:mix-blend-normal">
+          <div className="relative">
+            <span
+              aria-hidden="true"
+              className="layout-header__backdrop invisible absolute top-1/2 right-0 -translate-y-1/2 rounded-full border border-paper-100/20 bg-ink-900 max-md:hidden"
+            />
+            <ul
+              id="layout-header-links"
+              className="layout-header__links relative flex gap-4 border-y border-transparent py-2 heading-3xs max-md:invisible max-md:fixed max-md:inset-0 max-md:flex-col max-md:justify-center max-md:gap-2 max-md:bg-ink-900 max-md:px-6 max-md:heading-lg max-md:uppercase md:gap-6"
+            >
+              {nav.map((item) => (
+                <li key={item.href} className="layout-header__item">
+                  <RollLink
+                    href={item.href}
+                    label={item.label}
+                    onClick={(event) => menu.handleLinkClick(event, item.href)}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <HeaderToggle isExpanded={menu.isExpanded} onToggle={menu.toggleMenu} />
       </nav>
     </header>
   );
