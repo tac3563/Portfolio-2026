@@ -1,5 +1,6 @@
 "use server";
 
+import { isBotRequest } from "@/lib/is-bot-request";
 import { readContactValues } from "@/lib/read-contact-values";
 import { sendContactEmail } from "@/lib/send-contact-email";
 import { validateContactValues } from "@/lib/validate-contact-values";
@@ -16,6 +17,9 @@ export async function sendContactMessage(
 
   const errors = validateContactValues(values);
   if (Object.keys(errors).length > 0) return { status: "invalid", values, errors };
+
+  // A person wrongly flagged still sees the failure message, which points them to LinkedIn
+  if (await isBotRequest()) return { status: "failed", values };
 
   const sent = await sendContactEmail(values);
 
