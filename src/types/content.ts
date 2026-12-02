@@ -174,3 +174,11 @@ export type ContactContent = {
   sendAnother: string;
   emailSubject: string;
 };
+
+export type NotFoundContent = {
+  title: string;
+  label: string;
+  heading: string;
+  body: string;
+  homeLink: string;
+};

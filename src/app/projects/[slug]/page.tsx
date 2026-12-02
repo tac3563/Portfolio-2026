@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { site } from "@/config/site";
 import { CaseStudyHeader } from "@/components/case-study/header";
@@ -15,7 +16,7 @@ export async function generateMetadata({
 }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = await getPublishedProject(slug);
-  if (!project) return {};
+  if (!project) notFound();
 
   const title = `${project.title} | ${site.name}`;
   const url = `/projects/${project.slug}`;
