@@ -1,3 +1,4 @@
+import { common } from "@/content/common";
 import { contact } from "@/content/contact";
 import { site } from "@/config/site";
 import { RollLink } from "@/components/layout/roll-link";
@@ -44,7 +45,7 @@ export function ContactDetails() {
                   rel="noopener noreferrer"
                   className="w-fit heading-3xs hover:text-ember-600 focus-visible:text-ember-600"
                 >
-                  <span className="sr-only"> {contact.opensInNewTab}</span>
+                  <span className="sr-only"> {common.opensInNewTab}</span>
                 </RollLink>
               </li>
             ))}

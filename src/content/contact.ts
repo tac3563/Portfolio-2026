@@ -11,7 +11,6 @@ export const contact: ContactContent = {
   basedLabel: "Location",
   based: "Nottingham, UK",
   elsewhereLabel: "Socials",
-  opensInNewTab: "(opens in a new tab)",
   cvLabel: "CV",
   cvLink: "Download CV",
   cvFileType: "(PDF)",

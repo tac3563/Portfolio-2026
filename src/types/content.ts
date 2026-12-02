@@ -9,6 +9,11 @@ import type {
 } from "@/lib/project-schema";
 import type { Link } from "@/types/site";
 
+export type CommonContent = {
+  skipToContent: string;
+  opensInNewTab: string;
+};
+
 export type HeroContent = {
   name: string;
   introLead: string;
@@ -103,7 +108,6 @@ export type CaseStudyContent = {
   challenges: string;
   outcome: string;
   nextProject: string;
-  opensInNewTab: string;
   shareImageAlt: string;
 };
 
@@ -147,7 +151,6 @@ export type ContactContent = {
   basedLabel: string;
   based: string;
   elsewhereLabel: string;
-  opensInNewTab: string;
   cvLabel: string;
   cvLink: string;
   cvFileType: string;
