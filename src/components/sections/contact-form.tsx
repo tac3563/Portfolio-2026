@@ -11,6 +11,7 @@ import { ContactTopics } from "@/components/sections/contact-topics";
 import { contact } from "@/content/contact";
 import { findContactErrorId, findContactFieldId } from "@/lib/contact-field-ids";
 import { contactLimits } from "@/lib/contact-limits";
+import { readContactValues } from "@/lib/read-contact-values";
 import type { ContactFieldErrors, ContactFormState } from "@/types/contact";
 
 const initialState: ContactFormState = {
@@ -18,13 +19,25 @@ const initialState: ContactFormState = {
   values: { name: "", email: "", topic: "", message: "" },
 };
 
+// A blocked BotID script or a dropped connection rejects the request, so show the send-failed message instead of crashing the page
+async function submitContactMessage(
+  previousState: ContactFormState,
+  formData: FormData,
+): Promise<ContactFormState> {
+  try {
+    return await sendContactMessage(previousState, formData);
+  } catch {
+    return { status: "failed", values: readContactValues(formData) };
+  }
+}
+
 type ContactFormProps = {
   focusOnMount: boolean;
   onSendAnother: () => void;
 };
 
 export function ContactForm({ focusOnMount, onSendAnother }: ContactFormProps) {
-  const [state, formAction, pending] = useActionState(sendContactMessage, initialState);
+  const [state, formAction, pending] = useActionState(submitContactMessage, initialState);
   const summary = useRef<HTMLDivElement>(null);
   const nameInput = useRef<HTMLInputElement>(null);
 
