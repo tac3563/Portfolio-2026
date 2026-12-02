@@ -1,41 +1,26 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { caseStudy } from "@/content/projects";
+import { useArrowTween } from "@/hooks/use-arrow-tween";
 import { TransitionLink } from "@/components/layout/transition-link";
 import { useTextRoll } from "@/hooks/use-text-roll";
-import { matchesMedia, reducedMotionQuery } from "@/lib/media";
-
-gsap.registerPlugin(useGSAP);
 
 export function CaseStudyBackLink() {
   const root = useRef<HTMLAnchorElement>(null);
   const arrow = useRef<SVGSVGElement>(null);
-  const arrowTween = useRef<gsap.core.Tween>(null);
+  const moveArrow = useArrowTween(arrow);
   useTextRoll(root, ".case-study-back-link__label");
-
-  useGSAP(() => () => arrowTween.current?.kill(), { scope: root });
-
-  const nudgeArrow = (x: number) => {
-    arrowTween.current?.kill();
-    arrowTween.current = gsap.to(arrow.current, {
-      x,
-      duration: matchesMedia(reducedMotionQuery) ? 0 : 0.4,
-      ease: "power3.out",
-    });
-  };
 
   return (
     <TransitionLink
       ref={root}
       href="/#work"
       label={caseStudy.work}
-      onPointerEnter={() => nudgeArrow(-4)}
-      onPointerLeave={() => nudgeArrow(0)}
-      onFocus={() => nudgeArrow(-4)}
-      onBlur={() => nudgeArrow(0)}
+      onPointerEnter={() => moveArrow({ x: -4 })}
+      onPointerLeave={() => moveArrow({ x: 0 })}
+      onFocus={() => moveArrow({ x: -4 })}
+      onBlur={() => moveArrow({ x: 0 })}
       className="case-study-back-link flex items-center gap-2"
     >
       <svg
