@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { inter, jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { site } from "@/config/site";
+import { common } from "@/content/common";
 import { AnchorScroll } from "@/components/layout/anchor-scroll";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { PageTransition } from "@/components/layout/page-transition";
@@ -39,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           href="#main"
           className="sr-only z-50 rounded-md bg-foreground px-4 py-2 text-background focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
         >
-          Skip to content
+          {common.skipToContent}
         </a>
         {children}
         <AnchorScroll />

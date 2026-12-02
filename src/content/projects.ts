@@ -24,6 +24,5 @@ export const caseStudy: CaseStudyContent = {
   challenges: "Challenges",
   outcome: "Outcome",
   nextProject: "Next project",
-  opensInNewTab: "(opens in a new tab)",
   shareImageAlt: "{title}, a case study by Tom Cox",
 };

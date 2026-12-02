@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { common } from "@/content/common";
 import { RollLink } from "@/components/layout/roll-link";
 import { FooterBackToTop } from "@/components/layout/footer-back-to-top";
 
@@ -22,7 +23,7 @@ export async function Footer() {
                   rel="noopener noreferrer"
                   className="hover:text-foreground focus-visible:text-foreground"
                 >
-                  <span className="sr-only"> (opens in a new tab)</span>
+                  <span className="sr-only"> {common.opensInNewTab}</span>
                 </RollLink>
               </li>
             ))}

@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { caseStudy } from "@/content/projects";
+import { common } from "@/content/common";
 import { useMagnetic } from "@/hooks/use-magnetic";
 import { matchesMedia, reducedMotionQuery } from "@/lib/media";
 import type { Link } from "@/types/site";
@@ -55,7 +55,7 @@ export function CaseStudyVisitLink({ link }: CaseStudyVisitLinkProps) {
       >
         <path d="M4 12L12 4M6 4h6v6" />
       </svg>
-      <span className="sr-only"> {caseStudy.opensInNewTab}</span>
+      <span className="sr-only"> {common.opensInNewTab}</span>
     </a>
   );
 }
