@@ -17,6 +17,7 @@ video:
     webm: /projects/cue/scroll-1440.webm
     mp4: /projects/cue/scroll-1440.mp4
   poster: /projects/cue/poster.webp
+shareImage: /projects/cue/share.jpg
 links:
   - label: Visit site
     href: https://cue-web-app-delta-jet.vercel.app/

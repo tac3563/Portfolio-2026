@@ -76,6 +76,7 @@ export type CaseStudy = z.infer<typeof caseStudySectionsSchema> & {
 export type PublishedProject = ProjectSummary & {
   status: "published";
   links: Link[];
+  shareImage?: string;
   caseStudy: CaseStudy;
 };
 
@@ -101,6 +102,7 @@ export type CaseStudyContent = {
   outcome: string;
   nextProject: string;
   opensInNewTab: string;
+  shareImageAlt: string;
 };
 
 export type AboutStat = {

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { site } from "@/config/site";
+import { caseStudy } from "@/content/projects";
+import { fillTemplate } from "@/lib/fill-template";
 import { CaseStudyHeader } from "@/components/case-study/header";
 import { CaseStudyArticle } from "@/components/case-study/article";
 import { Footer } from "@/components/layout/footer";
@@ -19,13 +21,23 @@ export async function generateMetadata({
 
   const title = `${project.title} | ${site.name}`;
   const url = `/projects/${project.slug}`;
+  const images = project.shareImage
+    ? [
+        {
+          url: project.shareImage,
+          width: 1200,
+          height: 630,
+          alt: fillTemplate(caseStudy.shareImageAlt, { title: project.title }),
+        },
+      ]
+    : undefined;
 
   return {
     title,
     description: project.summary,
     alternates: { canonical: url },
-    openGraph: { type: "article", url, title, description: project.summary },
-    twitter: { card: "summary_large_image", title, description: project.summary },
+    openGraph: { type: "article", url, title, description: project.summary, images },
+    twitter: { card: "summary_large_image", title, description: project.summary, images },
   };
 }
 
