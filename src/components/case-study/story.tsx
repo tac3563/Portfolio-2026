@@ -8,7 +8,7 @@ type CaseStudyStoryProps = {
 
 export function CaseStudyStory({ story }: CaseStudyStoryProps) {
   return (
-    <div className="case-study-story bg-ink-900 text-paper-100">
+    <div className="case-study-story bg-ink-900 text-paper-100 focus-ring-inverse">
       <div className="flex container-page flex-col gap-12 pt-24 pb-24 md:gap-28 md:pt-32 md:pb-40">
         <CaseStudyChapter id="case-study-brief" heading={caseStudy.brief}>
           <div className="wysiwyg--lg wysiwyg" dangerouslySetInnerHTML={{ __html: story.brief }} />

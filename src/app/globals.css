@@ -42,6 +42,7 @@
   --muted: var(--color-taupe-500);
   --border: var(--color-paper-300);
   --accent: var(--color-ember-600);
+  --focus-ring: var(--color-ink-900);
 }
 
 @theme inline {
@@ -58,6 +59,11 @@
   --font-space-grotesk: var(--font-face-space-grotesk), var(--font-sans);
   --font-inter: var(--font-face-inter), var(--font-sans);
   --font-jetbrains-mono: var(--font-face-jetbrains-mono), var(--font-mono);
+}
+
+/* Focus rings on dark backgrounds, where the default ink ring would disappear */
+@utility focus-ring-inverse {
+  --focus-ring: var(--color-paper-100);
 }
 
 @utility text-roll {
@@ -82,7 +88,8 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-foreground;
+    @apply outline-2 outline-offset-4;
+    outline-color: var(--focus-ring);
   }
 }
 
