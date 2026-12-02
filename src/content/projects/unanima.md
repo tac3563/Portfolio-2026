@@ -17,6 +17,7 @@ video:
     webm: /projects/unanima/scroll-1440.webm
     mp4: /projects/unanima/scroll-1440.mp4
   poster: /projects/unanima/poster.webp
+shareImage: /projects/unanima/share.jpg
 links:
   - label: Visit site
     href: https://www.unanima.uk/

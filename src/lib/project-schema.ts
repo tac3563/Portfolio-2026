@@ -48,6 +48,8 @@ const upcomingProjectSchema = projectSummarySchema.extend({
 const publishedProjectSchema = projectSummarySchema.extend({
   status: z.literal("published"),
   links: z.array(z.object({ label: z.string(), href: z.string() })),
+  // A 1200×630 image for link previews
+  shareImage: z.string().optional(),
   stack: z.array(projectStackItemSchema),
   challenges: z.array(projectChallengeSchema).default([]),
   metrics: z.array(projectMetricSchema).default([]),

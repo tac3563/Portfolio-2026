@@ -53,6 +53,7 @@ async function readProject(fileName: string): Promise<OrderedProject> {
       ...summary,
       status: "published",
       links: frontmatter.links,
+      shareImage: frontmatter.shareImage,
       caseStudy: {
         brief: renderMarkdown(sections.data.brief),
         approach: renderMarkdown(sections.data.approach),
