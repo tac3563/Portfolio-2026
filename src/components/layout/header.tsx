@@ -26,7 +26,7 @@ export function Header({ nav }: HeaderProps) {
       className="layout-header group/header"
     >
       <nav aria-label={header.navLabel}>
-        <div className="layout-header__bar fixed inset-x-0 top-0 z-40 flex container-page items-start justify-end gap-4 pt-3.75 text-paper-100 mix-blend-difference group-data-expanded/header:mix-blend-normal">
+        <div className="layout-header__bar fixed inset-x-0 top-0 z-40 flex container-page items-start justify-end gap-4 pt-3.75 text-paper-100 mix-blend-difference focus-ring-inverse group-data-expanded/header:mix-blend-normal">
           <div className="relative">
             <span
               aria-hidden="true"

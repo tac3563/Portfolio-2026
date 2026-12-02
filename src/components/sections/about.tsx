@@ -10,7 +10,7 @@ export async function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="sections-about relative z-10 overflow-x-clip bg-ink-900 text-paper-100"
+      className="sections-about relative z-10 overflow-x-clip bg-ink-900 text-paper-100 focus-ring-inverse"
     >
       <div className="flex container-page flex-col gap-16 pt-24 pb-24 md:gap-24 md:pt-32 md:pb-40">
         <AboutHeading />
