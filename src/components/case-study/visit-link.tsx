@@ -1,14 +1,10 @@
 "use client";
 
 import { useRef } from "react";
-import gsap from "gsap";
-import { useGSAP } from "@gsap/react";
 import { common } from "@/content/common";
+import { useArrowTween } from "@/hooks/use-arrow-tween";
 import { useMagnetic } from "@/hooks/use-magnetic";
-import { matchesMedia, reducedMotionQuery } from "@/lib/media";
 import type { Link } from "@/types/site";
-
-gsap.registerPlugin(useGSAP);
 
 type CaseStudyVisitLinkProps = {
   link: Link;
@@ -17,19 +13,8 @@ type CaseStudyVisitLinkProps = {
 export function CaseStudyVisitLink({ link }: CaseStudyVisitLinkProps) {
   const root = useRef<HTMLAnchorElement>(null);
   const arrow = useRef<SVGSVGElement>(null);
-  const arrowTween = useRef<gsap.core.Tween>(null);
+  const moveArrow = useArrowTween(arrow);
   useMagnetic(root);
-
-  useGSAP(() => () => arrowTween.current?.kill(), { scope: root });
-
-  const turnArrow = (rotate: number) => {
-    arrowTween.current?.kill();
-    arrowTween.current = gsap.to(arrow.current, {
-      rotate,
-      duration: matchesMedia(reducedMotionQuery) ? 0 : 0.4,
-      ease: "power3.out",
-    });
-  };
 
   return (
     <a
@@ -37,10 +22,10 @@ export function CaseStudyVisitLink({ link }: CaseStudyVisitLinkProps) {
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      onPointerEnter={() => turnArrow(45)}
-      onPointerLeave={() => turnArrow(0)}
-      onFocus={() => turnArrow(45)}
-      onBlur={() => turnArrow(0)}
+      onPointerEnter={() => moveArrow({ rotate: 45 })}
+      onPointerLeave={() => moveArrow({ rotate: 0 })}
+      onFocus={() => moveArrow({ rotate: 45 })}
+      onBlur={() => moveArrow({ rotate: 0 })}
       className="case-study-visit-link inline-flex items-center gap-2.5 rounded-full bg-ink-900 py-3.5 pr-5 pl-6 heading-3xs text-paper-100 uppercase hover:bg-ember-600 focus-visible:bg-ember-600"
     >
       {link.label}
