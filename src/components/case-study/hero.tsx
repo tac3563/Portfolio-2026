@@ -1,4 +1,4 @@
-import { caseStudy, projects } from "@/content/projects";
+import { caseStudy } from "@/content/projects";
 import { ProjectsVideo } from "@/components/sections/projects-video";
 import { CaseStudyVisitLink } from "@/components/case-study/visit-link";
 import type { PublishedProject } from "@/types/content";
@@ -65,8 +65,9 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
         <ProjectsVideo
           video={project.video}
           title={project.title}
-          label={projects.videoLabel}
           award={project.award}
+          posterSizes="100vw"
+          isPosterPriority
         />
       </div>
     </section>
