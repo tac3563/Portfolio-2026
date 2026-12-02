@@ -7,9 +7,10 @@ client: Personal project
 role: Design & development
 year: "2026"
 tags:
-  - NextJS
+  - Next.js
   - TypeScript
   - Postgres
+  - Drizzle
   - Playwright
 video:
   mp4: /projects/cue/scroll.mp4
@@ -45,6 +46,8 @@ challenges:
     body: Nobody should find out who turned down their film. The server only ever sends counts and matches, never anyone else's votes, and the room decides up front whether a match needs everyone or most people.
   - title: Cached pages with personal parts
     body: Most of a page is the same for everyone and can be prerendered, but “On Netflix” badges and room counts belong to one person. Those parts stream in behind Suspense, so the page arrives instantly and nothing personal is ever cached for someone else.
+  - title: Image weight Lighthouse couldn't see
+    body: "Lighthouse scored the pages well, but measuring what a real phone downloads told a different story. A 300px card on a 3× screen asks Next.js for its 1080px image size, which was past my TMDb loader's 780px cut-off, so phones were fetching 1280px JPEGs. Lighthouse missed it because it emulates a 1.75× screen. Serving TMDb's 780px image for every size up to 1080px cut the backdrops on an iPhone 13 from 2.85MB to 1.52MB on the home page, 1.46MB to 0.60MB on Browse and 1.43MB to 0.53MB on a TV page. The trade-off is a slightly softer image on a 2× tablet at worst."
   - title: Opening it to the public
     body: Guest ids are free to make, so anonymous writes are rate limited by hashed IP in the database the app already has. The security headers include a Content Security Policy without nonces, because Next's nonces would force every page to render on demand and switch off caching.
 metrics:
@@ -58,7 +61,7 @@ metrics:
 
 ## Brief
 
-Cue started a year ago as a Frontend Mentor challenge, built to learn client-side state with React Query and Zustand. It worked, but nobody would have used it: the whole site sat behind a login, the TMDb key shipped in the browser bundle, search only filtered the 40 titles already loaded, and the age ratings were guessed from an “adult” flag.
+Cue started a year ago as a Frontend Mentor challenge, built to learn client-side state with React Query and Zustand. It worked, but nobody would have used it: the whole site sat behind a login, the TMDb key shipped in the browser bundle, search only filtered the 40 titles already loaded, and the age ratings were guessed from an “adult” flag. Films and TV shows with the same id clashed in the watchlist, nothing appeared until a client-side fetch finished, and there were no title pages or URLs you could share.
 
 I rebuilt it around one job: helping people decide what to watch next. On your own, that means finding something good across all your streaming services at once, instead of scrolling each app in turn. With friends, family, partners or housemates, it also means agreeing on it. Swipe-to-match apps already exist for that, but nearly all of them are native apps that everyone has to download and sign up for. Cue is web-first, with no install and no account: open it and start browsing, or send a link to whoever you're watching with and you're voting in the browser within seconds.
 
