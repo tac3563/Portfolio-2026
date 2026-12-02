@@ -9,7 +9,7 @@ type CaseStudyStoryProps = {
 export function CaseStudyStory({ story }: CaseStudyStoryProps) {
   return (
     <div className="case-study-story bg-ink-900 text-paper-100">
-      <div className="flex container-page flex-col gap-20 pt-24 pb-24 md:gap-28 md:pt-32 md:pb-40">
+      <div className="flex container-page flex-col gap-12 pt-24 pb-24 md:gap-28 md:pt-32 md:pb-40">
         <CaseStudyChapter id="case-study-brief" heading={caseStudy.brief}>
           <div className="wysiwyg--lg wysiwyg" dangerouslySetInnerHTML={{ __html: story.brief }} />
         </CaseStudyChapter>
@@ -26,7 +26,7 @@ export function CaseStudyStory({ story }: CaseStudyStoryProps) {
             {story.stack.map((item) => (
               <div
                 key={item.name}
-                className="grid gap-2 border-b border-ink-800 py-5 first:pt-0 md:grid-cols-7 md:gap-6"
+                className="grid gap-2 border-b border-ink-800 py-5 first:pt-0 last:border-b-0 last:pb-0 md:grid-cols-7 md:gap-6"
               >
                 <dt className="heading-2xs md:col-span-2">{item.name}</dt>
                 <dd className="copy-md text-pretty text-taupe-300 md:col-span-5">{item.reason}</dd>

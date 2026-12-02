@@ -54,7 +54,7 @@ export function ServicesList() {
           <li
             key={service.id}
             data-active={index === activeIndex || undefined}
-            className="sections-services-list__item group relative grid gap-6 border-t border-ink-800 pt-8 pb-16 md:grid-cols-7 md:pb-24 lg:pb-40"
+            className="sections-services-list__item group relative grid gap-6 border-t border-ink-800 pt-8 pb-16 max-lg:last:pb-0 md:grid-cols-7 md:pb-24 lg:pb-40"
           >
             <span
               aria-hidden="true"
