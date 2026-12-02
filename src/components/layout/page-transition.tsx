@@ -1,21 +1,15 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { usePathname } from "next/navigation";
-import { registerTransitionOverlay, revealPage } from "@/lib/page-transition";
+import { registerTransitionOverlay } from "@/lib/page-transition";
 
 export function PageTransition() {
   const root = useRef<HTMLDivElement>(null);
-  const pathname = usePathname();
 
   useEffect(() => {
     registerTransitionOverlay(root.current);
     return () => registerTransitionOverlay(null);
   }, []);
-
-  useEffect(() => {
-    revealPage();
-  }, [pathname]);
 
   return (
     <div

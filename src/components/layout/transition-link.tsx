@@ -10,6 +10,7 @@ type TransitionLinkProps = {
   label: string;
   className?: string;
   ariaLabel?: string;
+  onTransitionStart?: () => void;
   ref?: Ref<HTMLAnchorElement>;
   onPointerEnter?: (event: PointerEvent<HTMLAnchorElement>) => void;
   onPointerLeave?: (event: PointerEvent<HTMLAnchorElement>) => void;
@@ -27,6 +28,7 @@ export function TransitionLink({
   label,
   className,
   ariaLabel,
+  onTransitionStart,
   ref,
   onPointerEnter,
   onPointerLeave,
@@ -43,6 +45,7 @@ export function TransitionLink({
     if (destination.pathname === window.location.pathname) return;
 
     event.preventDefault();
+    onTransitionStart?.();
     await coverPage(label);
     router.push(href);
   };

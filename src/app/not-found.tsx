@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import NextLink from "next/link";
 import { site } from "@/config/site";
+import { PageReveal } from "@/components/layout/page-reveal";
 import { notFoundPage } from "@/content/not-found";
 
 export const metadata: Metadata = {
@@ -36,6 +37,7 @@ export default function NotFound() {
           </svg>
         </NextLink>
       </section>
+      <PageReveal />
     </main>
   );
 }

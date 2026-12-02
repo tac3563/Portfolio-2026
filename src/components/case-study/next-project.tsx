@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { TransitionLink } from "@/components/layout/transition-link";
 import { caseStudy } from "@/content/projects";
 import { useArrowTween } from "@/hooks/use-arrow-tween";
+import { preloadCaseStudyPoster } from "@/lib/preload-case-study-poster";
 import type { ProjectSummary } from "@/types/content";
 
 type CaseStudyNextProjectProps = {
@@ -20,6 +21,7 @@ export function CaseStudyNextProject({ project }: CaseStudyNextProjectProps) {
       <TransitionLink
         href={`/projects/${project.slug}`}
         label={project.title}
+        onTransitionStart={() => project.video && preloadCaseStudyPoster(project.video.poster)}
         onPointerEnter={() => moveArrow({ xPercent: 25 })}
         onPointerLeave={() => moveArrow({ xPercent: 0 })}
         onFocus={() => moveArrow({ xPercent: 25 })}

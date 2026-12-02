@@ -9,6 +9,7 @@ import { TransitionLink } from "@/components/layout/transition-link";
 import { useProjectCardReveal } from "@/hooks/use-project-card-reveal";
 import { useTextRoll } from "@/hooks/use-text-roll";
 import { finePointerQuery, fullMotionQuery } from "@/lib/media";
+import { preloadCaseStudyPoster } from "@/lib/preload-case-study-poster";
 import type { ProjectSummary } from "@/types/content";
 
 gsap.registerPlugin(useGSAP);
@@ -101,6 +102,9 @@ export function ProjectsCard({ project, number }: ProjectsCardProps) {
               ref={link}
               href={`/projects/${project.slug}`}
               label={project.title}
+              onTransitionStart={() =>
+                project.video && preloadCaseStudyPoster(project.video.poster)
+              }
               ariaLabel={`${projects.viewCaseStudy}: ${project.title}`}
               className="sections-projects-card__cta inline-flex items-center gap-2.5 rounded-full bg-ink-900 py-3.5 pr-5 pl-6 heading-3xs text-paper-100 uppercase after:absolute after:inset-0 after:z-10 after:rounded-3xl hover:bg-ember-600 focus-visible:bg-ember-600"
             >
