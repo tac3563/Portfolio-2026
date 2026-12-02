@@ -99,7 +99,7 @@ export function ContactForm({ focusOnMount, onSendAnother }: ContactFormProps) {
             defaultValue={values.message}
             aria-invalid={errors.message ? true : undefined}
             aria-describedby={errors.message ? findContactErrorId("message") : undefined}
-            className="sections-contact-form__message w-full resize-y rounded-2xl border-2 border-ink-900 bg-transparent p-5 copy-md placeholder:text-taupe-300 hover:border-ember-600 aria-invalid:border-error"
+            className="sections-contact-form__message w-full resize-y rounded-2xl border-2 border-ink-900 bg-transparent p-5 copy-md placeholder:text-taupe-500 hover:border-ember-600 aria-invalid:border-error"
           />
           <ContactFieldError field="message" message={errors.message} />
         </div>
