@@ -24,6 +24,11 @@ export const projectChallengeSchema = z.object({
   body: z.string(),
 });
 
+export const projectFeatureSchema = z.object({
+  title: z.string(),
+  body: z.string(),
+});
+
 export const projectMetricSchema = z.object({
   value: z.string(),
   label: z.string(),
@@ -55,8 +60,18 @@ const publishedProjectSchema = projectSummarySchema.extend({
   metrics: z.array(projectMetricSchema).default([]),
 });
 
+// A project still being built: its page shows the plan instead of a finished case study.
+const inDevelopmentProjectSchema = projectSummarySchema.extend({
+  status: z.literal("in-development"),
+  links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
+  stack: z.array(projectStackItemSchema),
+  features: z.array(projectFeatureSchema),
+  challenges: z.array(projectChallengeSchema).default([]),
+});
+
 export const projectFrontmatterSchema = z.discriminatedUnion("status", [
   upcomingProjectSchema,
+  inDevelopmentProjectSchema,
   publishedProjectSchema,
 ]);
 
@@ -65,4 +80,10 @@ export const caseStudySectionsSchema = z.object({
   brief: z.string().min(1),
   approach: z.string().min(1),
   outcome: z.string().min(1),
+});
+
+// The `## Brief` and `## Architecture` sections of an in-development project's body.
+export const developmentPlanSectionsSchema = z.object({
+  brief: z.string().min(1),
+  architecture: z.string().min(1),
 });

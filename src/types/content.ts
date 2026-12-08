@@ -1,7 +1,9 @@
 import type { z } from "zod";
 import type {
   caseStudySectionsSchema,
+  developmentPlanSectionsSchema,
   projectChallengeSchema,
+  projectFeatureSchema,
   projectFrontmatterSchema,
   projectMetricSchema,
   projectStackItemSchema,
@@ -59,6 +61,8 @@ export type ProjectStackItem = z.infer<typeof projectStackItemSchema>;
 
 export type ProjectChallenge = z.infer<typeof projectChallengeSchema>;
 
+export type ProjectFeature = z.infer<typeof projectFeatureSchema>;
+
 export type ProjectMetric = z.infer<typeof projectMetricSchema>;
 
 type ProjectFrontmatter = z.infer<typeof projectFrontmatterSchema>;
@@ -85,12 +89,29 @@ export type PublishedProject = ProjectSummary & {
   caseStudy: CaseStudy;
 };
 
+/** Brief and architecture are HTML rendered from the project's Markdown. */
+export type DevelopmentPlan = z.infer<typeof developmentPlanSectionsSchema> & {
+  stack: ProjectStackItem[];
+  features: ProjectFeature[];
+  challenges: ProjectChallenge[];
+};
+
+export type InDevelopmentProject = ProjectSummary & {
+  status: "in-development";
+  links: Link[];
+  plan: DevelopmentPlan;
+};
+
+/** A project with its own page: a finished case study or the plan for one in development. */
+export type ProjectWithPage = PublishedProject | InDevelopmentProject;
+
 export type ProjectsContent = {
   label: string;
   heading: string;
   intro: string;
   viewCaseStudy: string;
   comingSoon: string;
+  inDevelopment: string;
   videoLabel: string;
   playVideo: string;
   pauseVideo: string;
@@ -109,6 +130,11 @@ export type CaseStudyContent = {
   outcome: string;
   nextProject: string;
   shareImageAlt: string;
+  inDevelopment: string;
+  building: string;
+  features: string;
+  architecture: string;
+  problems: string;
 };
 
 export type AboutStat = {
