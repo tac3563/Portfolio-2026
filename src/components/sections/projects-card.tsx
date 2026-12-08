@@ -23,13 +23,16 @@ export function ProjectsCard({ project, number }: ProjectsCardProps) {
   const root = useRef<HTMLElement>(null);
   const link = useRef<HTMLAnchorElement>(null);
   const zoom = useRef<gsap.core.Tween>(null);
+  const hasPage = project.status !== "upcoming";
+  const ctaLabel =
+    project.status === "in-development" ? projects.inDevelopment : projects.viewCaseStudy;
   useTextRoll(link, ".sections-projects-card__label");
   useProjectCardReveal(root);
 
   useGSAP(
     () => {
       const card = root.current;
-      if (!card || project.status !== "published") return;
+      if (!card || !hasPage) return;
 
       const mm = gsap.matchMedia();
 
@@ -74,7 +77,12 @@ export function ProjectsCard({ project, number }: ProjectsCardProps) {
             >
               {number}
             </span>
-            <span>{project.year}</span>
+            <span className="flex gap-3">
+              {project.status === "in-development" && (
+                <span className="text-ember-600">{projects.inDevelopment}</span>
+              )}
+              <span>{project.year}</span>
+            </span>
           </p>
           <h3
             id={`project-${project.slug}`}
@@ -97,7 +105,7 @@ export function ProjectsCard({ project, number }: ProjectsCardProps) {
               </li>
             ))}
           </ul>
-          {project.status === "published" ? (
+          {hasPage ? (
             <TransitionLink
               ref={link}
               href={`/projects/${project.slug}`}
@@ -105,13 +113,11 @@ export function ProjectsCard({ project, number }: ProjectsCardProps) {
               onTransitionStart={() =>
                 project.video && preloadCaseStudyPoster(project.video.poster)
               }
-              ariaLabel={`${projects.viewCaseStudy}: ${project.title}`}
+              ariaLabel={`${ctaLabel}: ${project.title}`}
               className="sections-projects-card__cta inline-flex items-center gap-2.5 rounded-full bg-ink-900 py-3.5 pr-5 pl-6 heading-3xs text-paper-100 uppercase after:absolute after:inset-0 after:z-10 after:rounded-3xl hover:bg-ember-600 focus-visible:bg-ember-600"
             >
               <span className="block overflow-hidden">
-                <span className="sections-projects-card__label block text-roll">
-                  {projects.viewCaseStudy}
-                </span>
+                <span className="sections-projects-card__label block text-roll">{ctaLabel}</span>
               </span>
               <svg
                 aria-hidden="true"

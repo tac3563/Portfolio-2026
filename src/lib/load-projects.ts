@@ -3,14 +3,18 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { cacheLife } from "next/cache";
-import { caseStudySectionsSchema, projectFrontmatterSchema } from "@/lib/project-schema";
+import {
+  caseStudySectionsSchema,
+  developmentPlanSectionsSchema,
+  projectFrontmatterSchema,
+} from "@/lib/project-schema";
 import { renderMarkdown } from "@/lib/render-markdown";
 import { splitMarkdownSections } from "@/lib/split-markdown-sections";
-import type { ProjectSummary, PublishedProject } from "@/types/content";
+import type { ProjectSummary, ProjectWithPage } from "@/types/content";
 
 const PROJECTS_DIRECTORY = path.join(process.cwd(), "src/content/projects");
 
-type Project = PublishedProject | (ProjectSummary & { status: "upcoming" });
+type Project = ProjectWithPage | (ProjectSummary & { status: "upcoming" });
 
 type OrderedProject = {
   order: number;
@@ -40,6 +44,29 @@ async function readProject(fileName: string): Promise<OrderedProject> {
 
   if (frontmatter.status === "upcoming") {
     return { order: frontmatter.order, project: { ...summary, status: "upcoming" } };
+  }
+
+  if (frontmatter.status === "in-development") {
+    const sections = developmentPlanSectionsSchema.safeParse(splitMarkdownSections(content));
+    if (!sections.success) {
+      throw new Error(`${fileName} needs ## Brief and ## Architecture sections.`);
+    }
+
+    return {
+      order: frontmatter.order,
+      project: {
+        ...summary,
+        status: "in-development",
+        links: frontmatter.links,
+        plan: {
+          brief: renderMarkdown(sections.data.brief),
+          architecture: renderMarkdown(sections.data.architecture),
+          stack: frontmatter.stack,
+          features: frontmatter.features,
+          challenges: frontmatter.challenges,
+        },
+      },
+    };
   }
 
   const sections = caseStudySectionsSchema.safeParse(splitMarkdownSections(content));
@@ -96,22 +123,21 @@ export async function getProjectSummaries(): Promise<ProjectSummary[]> {
   return (await loadProjects()).map(toSummary);
 }
 
-/** Projects with a case study page, in order. */
-export async function getPublishedProjectSummaries(): Promise<ProjectSummary[]> {
-  return (await getProjectSummaries()).filter((project) => project.status === "published");
+/** Projects with their own page (published or in development), in order. */
+export async function getProjectWithPageSummaries(): Promise<ProjectSummary[]> {
+  return (await getProjectSummaries()).filter((project) => project.status !== "upcoming");
 }
 
-export async function getPublishedProject(slug: string): Promise<PublishedProject | undefined> {
+export async function getProjectWithPage(slug: string): Promise<ProjectWithPage | undefined> {
   return (await loadProjects()).find(
-    (project): project is PublishedProject =>
-      project.slug === slug && project.status === "published",
+    (project): project is ProjectWithPage => project.slug === slug && project.status !== "upcoming",
   );
 }
 
-/** The published project after this one, wrapping round to the first. */
+/** The project with a page after this one, wrapping round to the first. */
 export async function getNextProject(slug: string): Promise<ProjectSummary> {
-  const published = await getPublishedProjectSummaries();
-  const index = published.findIndex((project) => project.slug === slug);
+  const projectsWithPages = await getProjectWithPageSummaries();
+  const index = projectsWithPages.findIndex((project) => project.slug === slug);
 
-  return published[(index + 1) % published.length];
+  return projectsWithPages[(index + 1) % projectsWithPages.length];
 }
