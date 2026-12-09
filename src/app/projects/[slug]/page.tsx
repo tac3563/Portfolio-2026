@@ -46,7 +46,7 @@ export async function generateMetadata({
 export default function ProjectPage({ params }: PageProps<"/projects/[slug]">) {
   return (
     <>
-      <CaseStudyHeader />
+      <CaseStudyHeader backLink={caseStudy.backLink} />
       <main id="main" tabIndex={-1} className="outline-none">
         <Suspense>
           <CaseStudyArticle params={params} />
