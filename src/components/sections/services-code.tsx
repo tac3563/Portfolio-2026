@@ -2,11 +2,12 @@
 
 import { useRef } from "react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { fullMotionQuery, reducedMotionQuery } from "@/lib/media";
+import { desktopUpQuery, fullMotionQuery, reducedMotionQuery } from "@/lib/media";
 import type { Service } from "@/types/content";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type ServicesCodeProps = {
   service: Service;
@@ -24,31 +25,68 @@ export function ServicesCode({ service, position }: ServicesCodeProps) {
     () => {
       const mm = gsap.matchMedia();
 
-      mm.add({ fullMotion: fullMotionQuery, reduceMotion: reducedMotionQuery }, (context) => {
-        const { reduceMotion } = context.conditions as { reduceMotion: boolean };
+      // The panel only shows from lg, and its animations start once it scrolls into view, so they stay off the page-load task
+      mm.add(
+        {
+          fullMotion: `${desktopUpQuery} and ${fullMotionQuery}`,
+          reduceMotion: `${desktopUpQuery} and ${reducedMotionQuery}`,
+        },
+        (context, contextSafe) => {
+          if (!contextSafe) return;
 
-        if (reduceMotion) {
-          gsap.fromTo(
-            ".sections-services-code__line",
-            { autoAlpha: 0 },
-            { autoAlpha: 1, duration: 0.2 },
-          );
-          return;
-        }
+          const { reduceMotion } = context.conditions as { reduceMotion: boolean };
+          let hasRevealedLines = false;
+          let caretBlink: gsap.core.Tween | undefined;
 
-        gsap.fromTo(
-          ".sections-services-code__line",
-          { x: -12, autoAlpha: 0 },
-          { x: 0, autoAlpha: 1, duration: 0.5, stagger: 0.03, ease: "power3.out" },
-        );
-        gsap.to(".sections-services-code__caret", {
-          autoAlpha: 0,
-          duration: 0.5,
-          ease: "steps(1)",
-          repeat: -1,
-          yoyo: true,
-        });
-      });
+          const revealLines = () => {
+            if (reduceMotion) {
+              gsap.fromTo(
+                ".sections-services-code__line",
+                { autoAlpha: 0 },
+                { autoAlpha: 1, duration: 0.2 },
+              );
+              return;
+            }
+
+            gsap.fromTo(
+              ".sections-services-code__line",
+              { x: -12, autoAlpha: 0 },
+              { x: 0, autoAlpha: 1, duration: 0.5, stagger: 0.03, ease: "power3.out" },
+            );
+          };
+
+          const blinkCaret = () => {
+            caretBlink ??= gsap.to(".sections-services-code__caret", {
+              autoAlpha: 0,
+              duration: 0.5,
+              ease: "steps(1)",
+              repeat: -1,
+              yoyo: true,
+            });
+            caretBlink.play();
+          };
+
+          const toggleInView = ({ isActive }: ScrollTrigger) => {
+            if (!isActive) {
+              caretBlink?.pause();
+              return;
+            }
+
+            if (!hasRevealedLines) {
+              hasRevealedLines = true;
+              revealLines();
+            }
+
+            if (!reduceMotion) blinkCaret();
+          };
+
+          ScrollTrigger.create({
+            trigger: root.current,
+            endTrigger: root.current?.closest(".sections-services-list"),
+            onToggle: contextSafe(toggleInView) as typeof toggleInView,
+          });
+        },
+      );
     },
     { dependencies: [service.id], scope: root, revertOnUpdate: true },
   );
