@@ -120,8 +120,7 @@ export type ProjectsContent = {
 };
 
 export type CaseStudyContent = {
-  backToWork: string;
-  work: string;
+  backLink: BackLink;
   client: string;
   role: string;
   year: string;
@@ -239,6 +238,12 @@ export type CvProject = {
   href: string;
 };
 
+export type BackLink = {
+  href: string;
+  destination: string;
+  text: string;
+};
+
 export type CvContent = {
   metaTitle: string;
   metaDescription: string;
@@ -262,4 +267,5 @@ export type CvContent = {
   linkCopied: string;
   shareFailed: string;
   actionsLabel: string;
+  backLink: BackLink;
 };

@@ -8,8 +8,8 @@ export const about: AboutContent = {
   photoAlt: "Tom laughing in a back garden at night, swinging a sparkler",
   photoCaption: "Making sparks happen on and off screen",
   stats: [
-    { value: 4, label: "Marathons finished" },
-    { value: 17, suffix: "+", label: "Books read this year" },
+    { value: 3, label: "Half marathons finished" },
+    { value: 8, label: "Books read this year" },
     { value: 8, label: "Nights in a tent" },
     { value: 1, label: "House, and a growing DIY list" },
   ],

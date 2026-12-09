@@ -21,7 +21,7 @@ export default function CvPage() {
   return (
     <>
       <div className="print:hidden">
-        <CaseStudyHeader />
+        <CaseStudyHeader backLink={cv.backLink} />
       </div>
       <main id="main" tabIndex={-1} className="app-cv outline-none">
         <div className="flex container-page flex-col gap-8 pt-8 pb-16 md:pt-12 md:pb-24 print:p-0">
