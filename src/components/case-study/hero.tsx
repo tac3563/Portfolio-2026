@@ -38,9 +38,9 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
             <h1 id="case-study-heading" className="optical-trim heading-2xl text-balance uppercase">
               {project.title}
             </h1>
-            <p className="max-w-summary copy-lg text-pretty text-taupe-500">{project.summary}</p>
+            <p className="max-w-[min(100%,clamp(960px,80vw,1200px))] copy-lg text-pretty text-taupe-500">{project.summary}</p>
             {project.highlights.length > 0 && (
-              <div className="flex w-full max-w-summary flex-col gap-3">
+              <div className="flex w-full max-w-[min(100%,clamp(960px,80vw,1200px))] flex-col gap-3">
                 <h2 className="copy-label text-ember-600">{caseStudy.highlights}</h2>
                 <ul className="flex flex-col">
                   {project.highlights.map((highlight) => (
