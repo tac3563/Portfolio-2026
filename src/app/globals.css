@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "../styles/typography/typography.css";
 
+@custom-variant js (:where(.js) &);
+
 @theme {
   --color-*: initial;
 
@@ -101,5 +103,21 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+/* Scales the rem-based fluid type down so the CV fits one A4 page */
+@media print {
+  html {
+    font-size: 64%;
+  }
+
+  body {
+    background: none;
   }
 }

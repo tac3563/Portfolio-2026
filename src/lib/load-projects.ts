@@ -58,6 +58,7 @@ async function readProject(fileName: string): Promise<OrderedProject> {
         ...summary,
         status: "in-development",
         links: frontmatter.links,
+        highlights: frontmatter.highlights,
         plan: {
           brief: renderMarkdown(sections.data.brief),
           architecture: renderMarkdown(sections.data.architecture),
@@ -80,6 +81,7 @@ async function readProject(fileName: string): Promise<OrderedProject> {
       ...summary,
       status: "published",
       links: frontmatter.links,
+      highlights: frontmatter.highlights,
       shareImage: frontmatter.shareImage,
       caseStudy: {
         brief: renderMarkdown(sections.data.brief),
