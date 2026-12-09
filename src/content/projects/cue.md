@@ -6,6 +6,10 @@ summary: A web app that helps you find something to watch across the streaming s
 client: Personal project
 role: Design & development
 year: "2026"
+highlights:
+  - "A Frontend Mentor challenge rebuilt as a public Next.js 16 app you can use from a link, with no account"
+  - "Lists that sync across devices without sign-up, and group rooms where only the matches are shown"
+  - "Home page LCP down from 5.6s to 0.95s, with 139 automated tests and zero axe violations"
 tags:
   - Next.js
   - TypeScript
@@ -21,7 +25,7 @@ video:
 shareImage: /projects/cue/share.jpg
 links:
   - label: Visit site
-    href: https://cue-web-app-delta-jet.vercel.app/
+    href: https://cue.tomcoxdev.co.uk/
   - label: View code
     href: https://github.com/tac3563/entertainment-web-app
 stack:

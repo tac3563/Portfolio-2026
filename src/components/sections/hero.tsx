@@ -17,7 +17,7 @@ export function Hero() {
           {words.map((word) => (
             <span key={word} aria-hidden="true" className="flex overflow-y-clip">
               {Array.from(word).map((letter, index) => (
-                <span key={`${word}-${index}`} className="sections-hero__letter invisible">
+                <span key={`${word}-${index}`} className="sections-hero__letter js:invisible">
                   {letter}
                 </span>
               ))}
@@ -26,17 +26,17 @@ export function Hero() {
         </h1>
         <div className="sections-hero__details grid gap-12 md:grid-cols-12 md:items-end">
           <div className="flex flex-col items-start gap-6 md:col-span-7 lg:col-span-6 xl:col-span-5">
-            <p className="sections-hero__intro translate-y-6 copy-lg text-pretty text-muted lg:max-w-intro">
+            <p className="sections-hero__intro copy-lg text-pretty text-muted lg:max-w-intro js:translate-y-6">
               <strong className="font-space-grotesk font-medium tracking-tight text-foreground">
                 {hero.introLead}
               </strong>{" "}
               {hero.intro}
             </p>
-            <div className="sections-hero__reveal invisible">
+            <div className="sections-hero__reveal js:invisible">
               <HeroContact />
             </div>
           </div>
-          <div className="sections-hero__reveal invisible md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9">
+          <div className="sections-hero__reveal md:col-span-5 md:col-start-8 lg:col-span-4 lg:col-start-9 js:invisible">
             <HeroStatus />
           </div>
         </div>

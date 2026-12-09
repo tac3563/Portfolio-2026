@@ -6,6 +6,10 @@ summary: A full-stack platform for studios to run classes, credits and payments.
 client: Personal project
 role: Full-stack development
 year: "2026"
+highlights:
+  - "A multi-tenant Laravel and Vue app for studios to run classes, credits and Stripe payments"
+  - "Credits kept as an auditable ledger, added only by a Stripe webhook that is safe to receive twice"
+  - "Row locks for the last spot, schedules that survive the clocks changing, and a test for every business rule"
 tags:
   - Laravel
   - Vue
