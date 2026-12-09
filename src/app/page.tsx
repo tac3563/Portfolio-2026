@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { site } from "@/config/site";
 import { Footer } from "@/components/layout/footer";
+import { PageReveal } from "@/components/layout/page-reveal";
 import { Hero } from "@/components/sections/hero";
 import { Services } from "@/components/sections/services";
 import { Projects } from "@/components/sections/projects";
@@ -25,6 +26,7 @@ export default function Home() {
         <Projects />
         <About />
         <Contact />
+        <PageReveal />
       </main>
       <Footer />
     </>

@@ -7,9 +7,10 @@ client: Personal project
 role: Design & development
 year: "2026"
 tags:
-  - NextJS
+  - Next.js
   - TypeScript
   - Postgres
+  - Drizzle
   - Playwright
 video:
   mp4: /projects/cue/scroll.mp4
@@ -45,6 +46,10 @@ challenges:
     body: Nobody should find out who turned down their film. The server only ever sends counts and matches, never anyone else's votes, and the room decides up front whether a match needs everyone or most people.
   - title: Cached pages with personal parts
     body: Most of a page is the same for everyone and can be prerendered, but “On Netflix” badges and room counts belong to one person. Those parts stream in behind Suspense, so the page arrives instantly and nothing personal is ever cached for someone else.
+  - title: Images that arrived but didn't paint
+    body: "Mobile Lighthouse scored the main pages 85–88. Measuring instead of guessing showed the LCP images arriving in about 35ms but painting at about 380ms, because React reveals streamed Suspense boundaries at least 300ms apart, even prerendered ones. I moved each page's LCP element into the static shell and stream only the text into headings that have already painted, and sent title backdrops through Next's image optimiser as AVIF, falling back to TMDb's JPEG if the free plan's allowance runs out. Shared lists moved from the query string into the path, so they render without a boundary at all. Every page now scores 92–100 on mobile."
+  - title: Smaller images, without softer ones
+    body: "Measuring what each phone actually downloads showed cards fetching TMDb's 1280px JPEGs: on a high-density screen, Next.js asks for a size just past my loader's 780px cut-off, and Lighthouse missed it because it emulates a 1.75× screen. My first fix served the 780px image for every request up to 1080px. The numbers looked great, but a 2× tablet was left with 1.4 device pixels per CSS pixel and visibly softer images. I reverted it and made quality a hard rule: never serve less than about 94% of the pixels an image asks for. With the cut-off back at 828px, the home page on a ~2.6× Android phone drops from 2.70MB to 2.08MB, and iPhones keep the full-size images their screens need."
   - title: Opening it to the public
     body: Guest ids are free to make, so anonymous writes are rate limited by hashed IP in the database the app already has. The security headers include a Content Security Policy without nonces, because Next's nonces would force every page to render on demand and switch off caching.
 metrics:
@@ -58,7 +63,7 @@ metrics:
 
 ## Brief
 
-Cue started a year ago as a Frontend Mentor challenge, built to learn client-side state with React Query and Zustand. It worked, but nobody would have used it: the whole site sat behind a login, the TMDb key shipped in the browser bundle, search only filtered the 40 titles already loaded, and the age ratings were guessed from an “adult” flag.
+Cue started a year ago as a Frontend Mentor challenge, built to learn client-side state with React Query and Zustand. It worked, but nobody would have used it: the whole site sat behind a login, the TMDb key shipped in the browser bundle, search only filtered the 40 titles already loaded, and the age ratings were guessed from an “adult” flag. Films and TV shows with the same id clashed in the watchlist, nothing appeared until a client-side fetch finished, and there were no title pages or URLs you could share.
 
 I rebuilt it around one job: helping people decide what to watch next. On your own, that means finding something good across all your streaming services at once, instead of scrolling each app in turn. With friends, family, partners or housemates, it also means agreeing on it. Swipe-to-match apps already exist for that, but nearly all of them are native apps that everyone has to download and sign up for. Cue is web-first, with no install and no account: open it and start browsing, or send a link to whoever you're watching with and you're voting in the browser within seconds.
 

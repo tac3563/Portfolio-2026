@@ -1,10 +1,11 @@
 import { caseStudy } from "@/content/projects";
 import { ProjectsVideo } from "@/components/sections/projects-video";
 import { CaseStudyVisitLink } from "@/components/case-study/visit-link";
-import type { PublishedProject } from "@/types/content";
+import { caseStudyPosterSizes } from "@/lib/preload-case-study-poster";
+import type { ProjectWithPage } from "@/types/content";
 
 type CaseStudyHeroProps = {
-  project: PublishedProject;
+  project: ProjectWithPage;
 };
 
 export function CaseStudyHero({ project }: CaseStudyHeroProps) {
@@ -60,13 +61,19 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
                 ))}
               </ul>
             )}
+            {project.status === "in-development" && (
+              <p className="case-study-hero__status inline-flex items-center gap-2.5 self-start rounded-full border border-ink-900 px-6 py-3.5 heading-3xs uppercase">
+                <span aria-hidden="true" className="size-2 rounded-full bg-ember-600" />
+                {caseStudy.inDevelopment}
+              </p>
+            )}
           </div>
         </div>
         <ProjectsVideo
           video={project.video}
           title={project.title}
           award={project.award}
-          posterSizes="100vw"
+          posterSizes={caseStudyPosterSizes}
           isPosterPriority
         />
       </div>
