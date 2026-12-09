@@ -14,8 +14,7 @@ export const projects: ProjectsContent = {
 };
 
 export const caseStudy: CaseStudyContent = {
-  backToWork: "Back to work",
-  work: "Work",
+  backLink: { href: "/#work", destination: "Work", text: "Back to work" },
   client: "Client",
   role: "Role",
   year: "Year",

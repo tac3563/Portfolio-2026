@@ -83,4 +83,5 @@ export const cv: CvContent = {
   linkCopied: "Link copied",
   shareFailed: "Couldn't share. Copy the address from your browser instead.",
   actionsLabel: "CV actions",
+  backLink: { href: "/#contact", destination: "Contact", text: "Back to contact" },
 };
