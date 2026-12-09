@@ -142,8 +142,9 @@ export function CvSheet() {
                   className="flex flex-col gap-2 border-t border-paper-300 py-5 first:border-t-0 first:pt-0 last:pb-0 print:py-3"
                 >
                   <h3 className="heading-xs">
+                    {/* Absolute so the links in the printed PDF point at the live site, not wherever it was printed from */}
                     <NextLink
-                      href={project.href}
+                      href={`${site.url}${project.href}`}
                       className="hover:text-ember-600 focus-visible:text-ember-600"
                     >
                       {project.title}
