@@ -27,6 +27,7 @@ export const caseStudy: CaseStudyContent = {
   nextProject: "Next project",
   shareImageAlt: "{title}, a case study by Tom Cox",
   inDevelopment: "In development",
+  highlights: "In short",
   building: "What I'm building",
   features: "Key features",
   architecture: "Architecture",

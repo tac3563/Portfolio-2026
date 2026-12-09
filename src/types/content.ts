@@ -85,6 +85,7 @@ export type CaseStudy = z.infer<typeof caseStudySectionsSchema> & {
 export type PublishedProject = ProjectSummary & {
   status: "published";
   links: Link[];
+  highlights: string[];
   shareImage?: string;
   caseStudy: CaseStudy;
 };
@@ -99,6 +100,7 @@ export type DevelopmentPlan = z.infer<typeof developmentPlanSectionsSchema> & {
 export type InDevelopmentProject = ProjectSummary & {
   status: "in-development";
   links: Link[];
+  highlights: string[];
   plan: DevelopmentPlan;
 };
 
@@ -131,6 +133,7 @@ export type CaseStudyContent = {
   nextProject: string;
   shareImageAlt: string;
   inDevelopment: string;
+  highlights: string;
   building: string;
   features: string;
   architecture: string;
@@ -179,7 +182,6 @@ export type ContactContent = {
   elsewhereLabel: string;
   cvLabel: string;
   cvLink: string;
-  cvFileType: string;
   formLabel: string;
   greeting: string;
   namePrompt: string;
@@ -214,4 +216,50 @@ export type NotFoundContent = {
   heading: string;
   body: string;
   homeLink: string;
+};
+
+export type CvRole = {
+  title: string;
+  company: string;
+  location?: string;
+  start: string;
+  end: string;
+  summary: string;
+  achievements: string[];
+};
+
+export type CvSkillGroup = {
+  label: string;
+  skills: string[];
+};
+
+export type CvProject = {
+  title: string;
+  description: string;
+  href: string;
+};
+
+export type CvContent = {
+  metaTitle: string;
+  metaDescription: string;
+  label: string;
+  role: string;
+  summary: string;
+  contactLabel: string;
+  email: string;
+  experienceHeading: string;
+  experience: CvRole[];
+  projectsHeading: string;
+  projects: CvProject[];
+  skillsHeading: string;
+  skills: CvSkillGroup[];
+  educationHeading: string;
+  education: string[];
+  downloadPdf: string;
+  share: string;
+  shareTitle: string;
+  shareText: string;
+  linkCopied: string;
+  shareFailed: string;
+  actionsLabel: string;
 };

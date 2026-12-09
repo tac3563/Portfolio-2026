@@ -15,4 +15,5 @@ export type SiteConfig = {
   nav: Link[];
   socials: Link[];
   cvHref: string;
+  cvPageHref: string;
 };

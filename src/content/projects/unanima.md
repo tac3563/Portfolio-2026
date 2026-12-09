@@ -6,6 +6,10 @@ summary: A bold, motion-led WordPress site for a charity that champions learning
 client: Unanima
 role: Developer
 year: "2026"
+highlights:
+  - "Custom WordPress theme built from Framework's designs, recognised with a CSS Design Awards Special Kudos"
+  - "Flexible content blocks, so the charity's small team builds its own pages without a developer"
+  - "GSAP and Lenis motion built around the content, so it holds up however each block is filled in"
 tags:
   - WordPress
   - GSAP

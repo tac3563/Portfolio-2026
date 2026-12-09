@@ -23,13 +23,10 @@ export function ContactDetails() {
         <dt className="copy-label text-taupe-500">{contact.cvLabel}</dt>
         <dd>
           <RollLink
-            href={site.cvHref}
+            href={site.cvPageHref}
             label={contact.cvLink}
-            download
             className="w-fit heading-3xs hover:text-ember-600 focus-visible:text-ember-600"
-          >
-            <span className="sr-only"> {contact.cvFileType}</span>
-          </RollLink>
+          />
         </dd>
       </div>
       <div className="flex flex-col gap-3 border-t border-paper-300 pt-4">

@@ -39,6 +39,24 @@ export function CaseStudyHero({ project }: CaseStudyHeroProps) {
               {project.title}
             </h1>
             <p className="max-w-summary copy-lg text-pretty text-taupe-500">{project.summary}</p>
+            {project.highlights.length > 0 && (
+              <div className="flex w-full max-w-summary flex-col gap-3">
+                <h2 className="copy-label text-ember-600">{caseStudy.highlights}</h2>
+                <ul className="flex flex-col">
+                  {project.highlights.map((highlight) => (
+                    <li
+                      key={highlight}
+                      className="flex gap-3 border-t border-paper-300 py-3 copy-md text-pretty"
+                    >
+                      <span aria-hidden="true" className="text-ember-600">
+                        →
+                      </span>
+                      {highlight}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </div>
           <div className="flex flex-col gap-6 md:col-span-4">
             <dl className="grid grid-cols-3 gap-4 md:grid-cols-1">

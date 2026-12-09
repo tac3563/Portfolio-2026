@@ -50,8 +50,12 @@ const upcomingProjectSchema = projectSummarySchema.extend({
   status: z.literal("upcoming"),
 });
 
+// Up to three one-line takeaways shown above the video, for readers skimming the page
+const projectHighlightsSchema = z.array(z.string()).max(3).default([]);
+
 const publishedProjectSchema = projectSummarySchema.extend({
   status: z.literal("published"),
+  highlights: projectHighlightsSchema,
   links: z.array(z.object({ label: z.string(), href: z.string() })),
   // A 1200×630 image for link previews
   shareImage: z.string().optional(),
@@ -63,6 +67,7 @@ const publishedProjectSchema = projectSummarySchema.extend({
 // A project still being built: its page shows the plan instead of a finished case study.
 const inDevelopmentProjectSchema = projectSummarySchema.extend({
   status: z.literal("in-development"),
+  highlights: projectHighlightsSchema,
   links: z.array(z.object({ label: z.string(), href: z.string() })).default([]),
   stack: z.array(projectStackItemSchema),
   features: z.array(projectFeatureSchema),
