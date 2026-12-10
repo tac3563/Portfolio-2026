@@ -22,6 +22,9 @@ video:
     webm: /projects/studio-booking-platform/scroll-1440.webm
     mp4: /projects/studio-booking-platform/scroll-1440.mp4
   poster: /projects/studio-booking-platform/poster.webp
+links:
+  - label: View code
+    href: https://github.com/tac3563/studio-booking-platform
 features:
   - title: Studios kept apart
     body: Signing up creates a studio, and owners invite instructors by email with signed links that expire. Every studio's data is scoped to it, with tests confirming a user from one studio gets a 404 for anything in another.
