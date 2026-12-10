@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { inter, jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { site } from "@/config/site";
@@ -7,6 +6,7 @@ import { common } from "@/content/common";
 import { AnchorScroll } from "@/components/layout/anchor-scroll";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { PageTransition } from "@/components/layout/page-transition";
+import { SiteAnalytics } from "@/components/layout/site-analytics";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -53,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AnchorScroll />
         <SmoothScroll />
         <PageTransition />
-        <Analytics />
+        <SiteAnalytics />
         <SpeedInsights />
       </body>
     </html>
