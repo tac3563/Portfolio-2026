@@ -244,6 +244,15 @@ export type BackLink = {
   text: string;
 };
 
+export type CvDownloadContent = {
+  metaTitle: string;
+  label: string;
+  heading: string;
+  body: string;
+  fallbackLink: string;
+  backLink: BackLink;
+};
+
 export type CvContent = {
   metaTitle: string;
   metaDescription: string;
@@ -268,4 +277,5 @@ export type CvContent = {
   shareFailed: string;
   actionsLabel: string;
   backLink: BackLink;
+  download: CvDownloadContent;
 };
