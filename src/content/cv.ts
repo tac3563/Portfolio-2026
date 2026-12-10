@@ -84,4 +84,12 @@ export const cv: CvContent = {
   shareFailed: "Couldn't share. Copy the address from your browser instead.",
   actionsLabel: "CV actions",
   backLink: { href: "/#contact", destination: "Contact", text: "Back to contact" },
+  download: {
+    metaTitle: "Downloading CV",
+    label: "Curriculum vitae",
+    heading: "Your download is starting",
+    body: "Thanks for taking a look. If the PDF doesn't download in a few seconds, use the link below.",
+    fallbackLink: "Download the PDF",
+    backLink: { href: "/cv", destination: "CV", text: "Back to CV" },
+  },
 };

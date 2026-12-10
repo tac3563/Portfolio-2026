@@ -25,4 +25,5 @@ export const site: SiteConfig = {
   ],
   cvHref: "/tom-cox-cv.pdf",
   cvPageHref: "/cv",
+  cvDownloadPageHref: "/cv/download",
 };
