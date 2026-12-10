@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { inter, jetbrainsMono, spaceGrotesk } from "@/lib/fonts";
 import { site } from "@/config/site";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <AnchorScroll />
         <SmoothScroll />
         <PageTransition />
+        <Analytics />
         <SpeedInsights />
       </body>
     </html>
