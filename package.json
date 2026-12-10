@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "cv:pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=public/tom-cox-cv.pdf ${CV_URL:-http://localhost:3000/cv}"
+    "cv:pdf": "\"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome\" --headless --user-data-dir=$(mktemp -d) --no-pdf-header-footer --virtual-time-budget=5000 --print-to-pdf=public/tom-cox-cv.pdf ${CV_URL:-http://localhost:3000/cv}"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
