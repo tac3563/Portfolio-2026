@@ -16,4 +16,5 @@ export type SiteConfig = {
   socials: Link[];
   cvHref: string;
   cvPageHref: string;
+  cvDownloadPageHref: string;
 };

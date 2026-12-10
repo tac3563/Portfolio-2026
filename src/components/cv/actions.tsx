@@ -17,8 +17,7 @@ export function CvActions() {
     <div className="cv-actions flex flex-wrap items-center gap-3 print:hidden">
       <div role="group" aria-label={cv.actionsLabel} className="flex flex-wrap gap-3">
         <a
-          href={site.cvHref}
-          download
+          href={site.cvDownloadPageHref}
           className="inline-flex items-center gap-2.5 rounded-full bg-ink-900 py-3.5 pr-5 pl-6 heading-3xs text-paper-100 uppercase hover:bg-ember-600 focus-visible:bg-ember-600"
         >
           {cv.downloadPdf}
