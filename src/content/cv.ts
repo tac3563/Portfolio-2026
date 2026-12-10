@@ -9,7 +9,7 @@ export const cv: CvContent = {
   summary:
     "Full-stack developer with five years' experience, now at Framework in Nottingham, building Laravel apps, WordPress and Statamic sites, and Next.js frontends. I work with AI tools every day, with typed code, tests and CI as the guardrails.",
   contactLabel: "Contact",
-  email: "tcox3563@gmail.com",
+  email: "contact@tomcoxdev.co.uk",
   experienceHeading: "Experience",
   experience: [
     {
